@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨提醒小鱼 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .popup {
+            position: fixed;
+            padding: 20px 25px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: fadeInOut 4s ease-in-out forwards;
+            z-index: 1000;
+            max-width: 250px;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-20px);
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            90% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+        }
+
+        .info {
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+            .popup {
+                font-size: 1em;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 温馨提醒小鱼 💕</h1>
+        <button class="btn" onclick="createPopup()">获取温暖提醒</button>
+        <p class="info">点击按钮,获得随机温馨话语 ✨</p>
+    </div>
+
+    <script>
+        const warmWords = [
+            "早安小鱼,开启美好一天!", "早点休息小鱼", "保持好心情哦小鱼", "照顾好自己小鱼",
+            "要天天开心吖~", "多喝水少喝酒!!!",
+            "小鱼要照顾好自己", "小鱼值得被世界温柔以待",
+            "好好吃饭", "空调别对头吹", "还吃,收你来了小鱼!",
+            "久坐起身动一动", "多吃水果小鱼,少喝你那破酒", "emo了,就打打游戏",
+            "祝你第五一直连胜!", "明天是新开始", "什么小鱼又1695了哈哈哈哈", "少少伤害自己",
+            "出门带伞,别淋雨", "要按时吃饭", "不开心就找我", "你已经很棒啦,别苛责自己",
+            "买杯热饮暖手", "我站在你这边", "你一定能行的",
+            "手机及时充电", "难过时抱抱自己,或者来骚扰一下男大?", "累了就哭,别硬撑",
+            "等待不被辜负", "和喜欢的人聊聊", "做件喜欢的小事,打打第五!玩玩cosplay!", "路过风景记得开心",
+            "压力大的话,出去散散步吧", "别熬夜", "保持好心情", "慢慢来,不着急",
+            "整理桌面,心情好", "湿头发别睡觉", "愿你睡个好觉", "天冷了,多穿衣",
+            "你比想的坚强", "每天有小惊喜", "没做好,下次再试", "别多想啦,开心最重要",
+            "愿你所有烦恼都消失", "抬头见好天气", "愿你常感温暖", "加油,你一定能做好的",
+            "平凡也自在", "每天都有意义", "好好爱自己", "热爱生活不减少",
+            "小鱼少熬夜,早点睡了早起陪我玩", "多想想我啦"
+        ];
+
+        const bgColors = ["#FFCCCC", "#FFE6CC", "#FFFFCC", "#CCFFCC", "#CCFFFF", "#E6CCFF"];
+        const fgColors = ["#FF6666", "#FF9966", "#FFFF66", "#66FF66", "#66FFFF", "#9966FF"];
+
+        function createPopup() {
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            
+            // 随机选择文字和颜色
+            const word = warmWords[Math.floor(Math.random() * warmWords.length)];
+            const bgColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            const fgColor = fgColors[Math.floor(Math.random() * fgColors.length)];
+            
+            popup.textContent = word;
+            popup.style.backgroundColor = bgColor;
+            popup.style.color = fgColor;
+            
+            // 随机位置
+            const maxX = window.innerWidth - 250;
+            const maxY = window.innerHeight - 100;
+            const x = Math.random() * Math.max(0, maxX);
+            const y = Math.random() * Math.max(0, maxY);
+            
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+            
+            document.body.appendChild(popup);
+            
+            // 4秒后移除
+            setTimeout(() => {
+                popup.remove();
+            }, 4000);
+        }
+
+        // 可选: 自动弹出模式(取消下面注释即可启用)
+        // setInterval(createPopup, 3000);
+    </script>
+</body>
+</html>
